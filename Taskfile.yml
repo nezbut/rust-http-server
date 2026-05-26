@@ -9,6 +9,24 @@ tasks:
       task: ci
     silent: true
 
+  install:
+    desc: Install project requirements
+    aliases:
+      - i
+    silent: true
+    cmds:
+      - cargo fetch
+      - uvx pre-commit install
+
+  update:
+    desc: Update project requirements
+    aliases:
+      - u
+    silent: true
+    cmds:
+      - cargo update
+      - uvx pre-commit autoupdate
+
   ci:
     desc: Run CI checks without changes
     cmds:
@@ -18,7 +36,7 @@ tasks:
     silent: true
 
   ci:fix:
-    desc: Default task
+    desc: Run CI checks and fix them
     cmds:
       - cargo clippy --fix --allow-dirty
       - cargo fmt
