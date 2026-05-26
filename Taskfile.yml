@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  default:
+    desc: Default task - CI
+    cmd:
+      task: ci
+    silent: true
+
+  ci:
+    desc: Run CI checks without changes
+    cmds:
+      - cargo check --frozen
+      - cargo clippy --frozen
+      - cargo fmt --check
+    silent: true
+
+  ci:fix:
+    desc: Default task
+    cmds:
+      - cargo clippy --fix
+      - cargo fmt
+    silent: true
