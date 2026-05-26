@@ -20,6 +20,5 @@ tasks:
   ci:fix:
     desc: Default task
     cmds:
-      - cargo clippy --fix
+      - cargo clippy --fix --allow-dirty
       - cargo fmt
-    silent: true
