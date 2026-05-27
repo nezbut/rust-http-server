@@ -9,6 +9,27 @@ tasks:
       task: ci
     silent: true
 
+  run:
+    desc: Run server in dev
+    silent: true
+    cmd: cargo run
+
+  build:
+    desc: Build server release binary
+    aliases:
+      - b
+    silent: true
+    cmd: cargo build --release
+
+  build:run:
+    desc: Build server release binary and run this
+    aliases:
+      - br
+    silent: true
+    cmds:
+      - task: build
+      - target/release/http-server
+
   install:
     desc: Install project requirements
     aliases:
